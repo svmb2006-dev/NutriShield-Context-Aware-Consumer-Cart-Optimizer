@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriShield Extension</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>NutriShield</h1>
+        <p>Amazon · Flipkart · Any Grocery Site</p>
+      </div>
+      <a id="openDashboard" class="dash-link" href="http://127.0.0.1:5000" target="_blank" rel="noopener">
+        Dashboard &rarr;
+      </a>
+    </header>
+
+    <main class="container">
+      <div id="statusBanner" class="banner hidden"></div>
+
+      <!-- Active Profile -->
+      <section class="section">
+        <label for="profileSelect">Active Health Profile</label>
+        <select id="profileSelect"></select>
+      </section>
+
+      <!-- Scan Current Browser Tab -->
+      <section class="section">
+        <button id="scanTabBtn" class="btn-primary">
+          Scan Active Shopping Page
+        </button>
+        <p class="hint">Works on Amazon, Flipkart, BigBasket, Blinkit, Zepto, Walmart, or any product page.</p>
+      </section>
+
+      <!-- Quick Manual / Paste Check -->
+      <section class="section">
+        <label for="ingredientsInput">Or Paste Ingredients / Marketing Claims</label>
+        <textarea
+          id="ingredientsInput"
+          rows="3"
+          placeholder="Paste ingredients from any product page (e.g., Refined Wheat Flour, Palm Oil, Sugar, MSG, Red 40)..."
+        ></textarea>
+        <button id="analyzeBtn" class="btn-secondary">Analyze Text</button>
+      </section>
+
+      <!-- Module 3 OCR Pipeline: Upload Label Image -->
+      <section class="section">
+        <label for="ocrFileInput">Module 3 OCR: Upload Food Label Photo</label>
+        <input
+          type="file"
+          id="ocrFileInput"
+          accept="image/*"
+          style="width:100%;font-size:11.5px;margin-bottom:6px;"
+        />
+        <p class="hint">Extracts ingredients &amp; nutrition facts via OCR Pipeline, or opens Web OCR Scanner if native Tesseract isn't installed.</p>
+      </section>
+
+      <!-- Analysis Output -->
+      <section id="resultContainer" class="hidden"></section>
+
+      <!-- Live Cart & Cumulative Risk Footer -->
+      <section class="cart-box">
+        <div class="cart-row">
+          <strong id="cartTitle">Cart: 0 items</strong>
+          <span id="cumBadge" class="badge safe">Low Risk</span>
+        </div>
+        <p id="cartSub" class="hint">Add items or scan products to track cumulative risk.</p>
+        <a id="openOptimizer" class="btn-outline" href="http://127.0.0.1:5000/cart" target="_blank" rel="noopener">
+          Open ±15% Cart Optimizer &amp; Risk Tracker
+        </a>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

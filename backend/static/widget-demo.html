@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buyhatke-Style Demo Store – NutriShield Extension & Widget</title>
+    <style>
+      body {
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+        background: #f1f5f9;
+        margin: 0;
+        color: #0f172a;
+      }
+      header {
+        background: #1e293b;
+        color: #fff;
+        padding: 16px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      main {
+        max-width: 860px;
+        margin: 32px auto;
+        padding: 0 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      }
+      .tag {
+        display: inline-block;
+        background: #fef3c7;
+        color: #92400e;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 6px;
+      }
+      .price {
+        font-size: 30px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 12px 0;
+      }
+      .ing {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        line-height: 1.6;
+        font-size: 13.5px;
+      }
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      /* Mimicking Flipkart & Amazon Add to Cart buttons */
+      .btn-add-cart {
+        background: #fb641b;
+        color: #fff;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 3px 10px rgba(251, 100, 27, 0.3);
+      }
+      .btn-add-cart:hover {
+        background: #e6530f;
+      }
+      .btn-buy-now {
+        background: #ff9f00;
+        color: #fff;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .btn-buy-now:hover {
+        background: #f09300;
+      }
+      .instruction-box {
+        background: #ecfdf5;
+        border: 1.5px solid #a7f3d0;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-top: 24px;
+        font-size: 13.5px;
+        color: #065f46;
+        line-height: 1.6;
+      }
+      .instruction-box strong {
+        color: #047857;
+      }
+      .selector-bar {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      select {
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        font-size: 13px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>FreshMart Online Grocery (Mock Flipkart / Amazon Store)</strong>
+        <div style="font-size:12px;opacity:0.8;margin-top:2px;">
+          Buyhatke-style NutriShield Extension &amp; Widget Test Bed
+        </div>
+      </div>
+      <a href="/cart" target="_blank" style="color:#a7f3d0;text-decoration:none;font-weight:700;font-size:13px;">
+        Open Full NutriShield App &rarr;
+      </a>
+    </header>
+
+    <main>
+      <div class="selector-bar">
+        <label for="prodSelect"><strong>Test a Product:</strong></label>
+        <select id="prodSelect">
+          <option value="berry">VitalBoost Berry Immunity Drink (Unhealthy & Overpriced Fillers)</option>
+          <option value="noodles">QuickMasala 2-Minute Noodles (High Sodium & Palm Oil)</option>
+          <option value="oats">PureHarvest 100% Rolled Oats (Healthy & Cost-Effective)</option>
+        </select>
+      </div>
+
+      <div class="card" id="productCard">
+        <div id="tagContainer">
+          <span class="tag">100% Natural</span>
+          <span class="tag">Immunity Boost</span>
+          <span class="tag">No Added Sugar</span>
+        </div>
+
+        <h1 id="prodTitle" style="margin:12px 0 4px;">VitalBoost Berry Immunity Drink (500ml)</h1>
+        <p id="prodBrand" style="color:#64748b;margin:0;">Brand: ZestPop · Category: Beverages</p>
+
+        <div class="price" id="prodPrice">₹289 <span style="font-size:18px;color:#64748b;font-weight:500;">($3.49)</span></div>
+
+        <h3>Product Ingredients</h3>
+        <div class="ing" id="prodIng" data-nutrishield-ingredients>
+          Ingredients: Carbonated Water, High Fructose Corn Syrup, Maltodextrin, Citric Acid, Red 40, Sodium Benzoate, Artificial Berry Flavor, Acesulfame Potassium, Ascorbic Acid (Vitamin C)
+        </div>
+
+        <!-- Real Add to Cart & Buy Now Buttons (With Flipkart/Amazon IDs/classes) -->
+        <div class="btn-row">
+          <button class="btn-add-cart _2KpZ6l _2U9uOA" id="add-to-cart-button">
+            🛒 ADD TO CART
+          </button>
+          <button class="btn-buy-now" id="buy-now-button">
+            ⚡ BUY NOW
+          </button>
+        </div>
+
+        <!-- Explanation of the Buyhatke Feature -->
+        <div class="instruction-box">
+          <strong>⚡ How the Buyhatke-style Feature Works:</strong>
+          <ol style="margin:8px 0 0;padding-left:20px;">
+            <li>
+              <strong>When you click "ADD TO CART" above:</strong> An animated
+              <strong>NutriShield Cart Check modal</strong> immediately pops up on this page!
+            </li>
+            <li>
+              <strong>It analyzes whether the product is Healthy:</strong> Calculates health score &amp; flags harmful ingredients (HFCS, Red 40, Palm Oil, Sodium Benzoate).
+            </li>
+            <li>
+              <strong>It analyzes whether it is Cost-Effective:</strong> Tells you if you are paying an overpriced premium for cheap sugar/palm fillers vs real wholesome nutrition.
+            </li>
+            <li>
+              <strong>It suggests a Healthier Alternative within ±15% Budget:</strong> Allows you to 1-click swap the product before buying!
+            </li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const PRODUCTS = {
+        berry: {
+          title: "VitalBoost Berry Immunity Drink (500ml)",
+          brand: "Brand: ZestPop · Category: Beverages",
+          price: "₹289 ($3.49)",
+          tags: ["100% Natural", "Immunity Boost", "No Added Sugar"],
+          ingredients: "Ingredients: Carbonated Water, High Fructose Corn Syrup, Maltodextrin, Citric Acid, Red 40, Sodium Benzoate, Artificial Berry Flavor, Acesulfame Potassium, Ascorbic Acid (Vitamin C)"
+        },
+        noodles: {
+          title: "QuickMasala 2-Minute Instant Noodles (280g)",
+          brand: "Brand: ZipBowl · Category: Pantry & Noodles",
+          price: "₹229 ($2.79)",
+          tags: ["Whole Grain", "Kid Friendly"],
+          ingredients: "Ingredients: Refined Wheat Flour (Maida), Palm Oil, Salt, Monosodium Glutamate (MSG), Maltodextrin, Sugar, Caramel Color, Sodium Phosphate, TBHQ, Artificial Spice Flavor"
+        },
+        oats: {
+          title: "PureHarvest 100% Whole Grain Rolled Oats (500g)",
+          brand: "Brand: EarthGrain · Category: Breakfast & Cereals",
+          price: "₹379 ($4.59)",
+          tags: ["Whole Grain", "Heart Healthy", "100% Natural"],
+          ingredients: "Ingredients: 100% Whole Grain Rolled Oats (Certified Gluten-Free)"
+        }
+      };
+
+      document.getElementById('prodSelect').onchange = (e) => {
+        const item = PRODUCTS[e.target.value];
+        document.getElementById('prodTitle').textContent = item.title;
+        document.getElementById('prodBrand').textContent = item.brand;
+        document.getElementById('prodPrice').textContent = item.price;
+        document.getElementById('prodIng').textContent = item.ingredients;
+        document.getElementById('tagContainer').innerHTML = item.tags
+          .map(t => `<span class="tag">${t}</span>`).join(' ');
+      };
+    </script>
+
+    <!-- Embed NutriShield Widget/Extension Script for instant testing -->
+    <script src="/widget.js" data-api="http://127.0.0.1:5000"></script>
+  </body>
+</html>

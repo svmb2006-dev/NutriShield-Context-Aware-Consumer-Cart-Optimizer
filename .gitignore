@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite database & user data (auto-created on startup)
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets, environment variables & credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+cookies.txt
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
